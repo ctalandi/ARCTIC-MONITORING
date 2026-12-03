@@ -2515,7 +2515,7 @@ def EKE_CALC( zlon, zlat, zCONF, zCASE, xiosfreq, zc_year, zdatadir, zncout ) :
 	    ('Y',): ['e2t', 'e2u', 'e2v', 'e2f'], # Y distances
 	    ('Z',): ['e3t_0', 'e3u_0', 'e3v_0', 'e3f_0', 'e3w_0'], # Z distances
 	}   
-	grid = xgcm.Grid(domcfg, metrics=metrics, periodic=False) #create the grid
+	grid = xgcm.Grid(domcfg, metrics=metrics, padding='fill') #create the grid
 	
 	# Read one file with T-point variables 
 	#locpath=Path(zdatadir+'/'+str(zc_year)+'/'+xiosfreq+'/')
@@ -2694,7 +2694,7 @@ def TOPOS_CALC( zlon, zlat, zCONF, zCASE, zc_year, zdatadir ) :
 	    ('Y',): ['e2t', 'e2u', 'e2v', 'e2f'], # Y distances
 	    ('Z',): ['e3t_0', 'e3u_0', 'e3v_0', 'e3f_0', 'e3w_0'], # Z distances
 	}   
-	grid = xgcm.Grid(domcfg, metrics=metrics, periodic=False) #create the grid
+	grid = xgcm.Grid(domcfg, metrics=metrics, padding='fill') #create the grid
 
 	# Need to get the bathymetry
 	fileid = zCONF+'_domain_cfg.nc'
