@@ -53,12 +53,11 @@ if [ $getfiles -eq 1 ] ; then
 	done
 
 	# Link to the initial state file
-	ln -sf  ${GRID_DIR}/${INIT_FILE} ${CONFCASE}_init_gridT.nc
+	ln -sf  ${INI_DIR}/${INIT_FILE} ${CONFCASE}_init_gridT.nc
 	cd ../../
 
         chkdir DATA  ;  cd DATA
-        ln -sf ${OBS_DIR}/OCEAN/TimeMean_profiles_moorings.mat .
-        ln -sf ${OBS_DIR}/OCEAN/Mean_profiles_BGOSmoorings.nc .
+        ln -sf ${OBS_DIR}/OCEAN/mooring_BGEP_b_TS_monthly_2003_2025_ISAS_grid.nc .
 	cd ../
 	
 	# Get all necessary grid files

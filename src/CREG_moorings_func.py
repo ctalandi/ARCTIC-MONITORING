@@ -450,15 +450,39 @@ def DEF_ZPROFILE( zCONFIG, zCASE, zclimyear, zhsct_lev, Red_My_varinit, box, zAl
 
 		if zfram == 221 :
 			locpath='./DATA/'
-			locfile='TimeMean_profiles_moorings.mat'
+			locfile='mooring_BGEP_b_TS_monthly_2003_2025_ISAS_grid.nc'
 			if chkfile(locpath+locfile) :
-				B_mooring = sio.loadmat(locpath+locfile,squeeze_me=True)
-			else:
-				B_mooring = npy.zeros(mean_z.shape)
+			    ds_mooring = xr.open_dataset(locpath+locfile)
+
+			    # Only the following years have more than 9-monthly means value 
+			    # 2004 2005 2006 2007 2009 2010 2016 2017 2018 2019 2023 2024 2025
+			    # So for remaining years, use the climatology field instead 
+			    zzclimyear = int(zclimyear)
+			    if zzclimyear <= 2003 or zzclimyear == 2008 or zzclimyear == 2011 or zzclimyear == 2012 or zzclimyear == 2013 or zzclimyear == 2014 or zzclimyear == 2015 or zzclimyear == 2020 or zzclimyear == 2021 or zzclimyear == 2022 :
+				    B_mooringTy = ds_mooring.Tclim
+				    B_mooringSy = ds_mooring.Sclim
+				    lab_obs = 'BGEP Clim'
+			    else :
+				    B_mooringTy = npy.nanmean(ds_mooring.temperature.sel(time=zclimyear),axis=0)
+				    B_mooringSy = npy.nanmean(ds_mooring.salinity.sel(time=zclimyear),axis=0)
+				    lab_obs = 'BGEP year'
+
+			else :
+			    B_mooringTy = npy.zeros(mean_z.shape)*npy.nan
+			    B_mooringSy = npy.zeros(mean_z.shape)*npy.nan
+			    lab_obs = 'BGEP no file'
+			
+			# Convert Obs. data from Tpt/PSU to CT/SA units 
+			# Compute the pressure at each depth
+			pressure = gsw.p_from_z( -ds_mooring.depth.values, 77. )
+			
+			B_mooringSAy = gsw.SA_from_SP( B_mooringSy, pressure, -145., 77. )
+			B_mooringCTy = gsw.CT_from_pt( B_mooringSAy, B_mooringTy )
+			
 			if nvar == 0 :
-				if box['box'] == 'ARC-B' : plt.plot(B_mooring['TB_mean'],-1.*B_mooring['Zint'],'g', linewidth=0.7, label='Obs')
+				if box['box'] == 'ARC-B' : plt.plot(B_mooringCTy, -ds_mooring.depth.values, 'g', linewidth=0.7, label=lab_obs)
 			else:
-				if box['box'] == 'ARC-B' : plt.plot(B_mooring['SB_mean'],-1.*B_mooring['Zint'],'g', linewidth=0.7, label='Obs')
+				if box['box'] == 'ARC-B' : plt.plot(B_mooringSAy, -ds_mooring.depth.values, 'g', linewidth=0.7, label=lab_obs)
 		plt.grid(True,linestyle='--',color='grey',alpha=0.7)
 	
 		if var['name'] == "vosaline" :
