@@ -62,7 +62,7 @@ if [ $getfiles -eq 1 ] ; then
 	       cd ../..
 
 	       # Link to the initial state file
-	       ln -sf  ${GRID_DIR}/${INIT_FILE} ${CONFCASE}_init_gridT.nc
+	       ln -sf  ${INI_DIR}/${INIT_FILE} ${CONFCASE}_init_gridT.nc
 	done
 	
 	cd ../..

@@ -79,7 +79,7 @@ if [ $getfiles -eq 1 ] ; then
 	     done
 
 	     # Link to the initial state file
-	     ln -sf  ${GRID_DIR}/${INIT_FILE} ${CONFCASE}_init_gridT.nc
+	     ln -sf  ${INI_DIR}/${INIT_FILE} ${CONFCASE}_init_gridT.nc
 	
 	     cd ../..
 	done
@@ -100,6 +100,8 @@ if [ $getfiles -eq 1 ] ; then
         ln -sf ${OBS_DIR}/OCEAN/BGFWC_OI_2023_2DGRID.nc .
         ln -sf ${OBS_DIR}/OCEAN/BGmask_2003to2014.nc .
         ln -sf ${OBS_DIR}/OCEAN/woa13_msk_1x1.nc .
+        ln -sf ${OBS_DIR}/OCEAN/woa09_SalAbs_monthly_1deg_SA_CMA_drowned_Ex_L75_SM5.nc .
+        ln -sf ${OBS_DIR}/OCEAN/woa09_ConTem_monthly_1deg_CT_CMA_drowned_Ex_L75_SM5.nc .
         ln -sf ${OBS_DIR}/OCEAN/EKE_table_Pangaea_lon_sorted_zero_nan_depth.txt .
         ln -sf ${OBS_DIR}/ICE/NSIDC-G02202-v6_sic_psn25_197811-202603_v06r00.nc .
         ln -sf ${OBS_DIR}/ICE/PIOMAS_icethic_interp${CONFIG}_1-12_1979-2024.nc
@@ -139,7 +141,7 @@ fi
 
 for ZMAPS in `echo ${MAPS} ` ; do
     ./CREG_maps_y${S_Y}${E_Y}_${ZMAPS}.py 
-    mv ${CONFCASE}*${ZMAPS}*${S_Y}*.png ${CONFCASE}_???_MLD*.png ${OUTFIGS}/.
+    mv ${CONFCASE}*${ZMAPS}*${S_Y}*.png ${CONFCASE}_???_MLD*.png ${CONFCASE}_ML?Clim_*.png ${OUTFIGS}/.
     mv ${CONFCASE}*LGTS*.png ${INITDIR}/INTQUANT/FIGS-${CONFIG}/${CONFIG}-${CASE}/.
     mv ${CONFCASE}*BFG_metrics* ${INITDIR}/INTQUANT/FIGS-${CONFIG}/${CONFIG}-${CASE}/.
 done

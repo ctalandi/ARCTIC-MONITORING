@@ -114,12 +114,13 @@ case $MACHINE in
     USER=`whoami`
     REMOTE_USER=`whoami`
     DATA_DIR=/scale/project/drakkarcom/SIMULATION-OUTPUTS/FREDY/CONFIGS/${CONFIG}/${CONFIG}-${CASE}-MEAN/       # input directory (main experiment)
-    GRID_DIR=$WORKDIR/${CONFIG}/${CONFIG}-I/                  					  # grid directory
+    GRID_DIR=/scale/project/drakkarcom/SIMULATION-OUTPUTS/FREDY/CONFIGS/${CONFIG}/GRID/                         # grid directory
+    INI_DIR=/scale/project/drakkarcom/SIMULATION-OUTPUTS/FREDY/CONFIGS/${CONFIG}/${CONFIG}-I/                   # init state directory
     DATA_DIR2=/scale/project/drakkarcom/SIMULATION-OUTPUTS/FREDY/CONFIGS/${CONFIG}/${CONFIG}-${CASE2}-MEAN/     # input directory (2nd experiment)
-    WPDIR=$WORKDIR/WRUN_${CONFIG}/${CONFIG}-${CASE}/CTL/CDF   					  # Working Pdir for templates scripts
-    DMONTOOLS=$HOME/DEV/DMONTOOLS                             					  # DMONTOOLS location
-    OBS_DIR=/scale/project/drakkarcom/DATA-REFERENCE/FOR-MONITORING/    			  # observations directory 
-    BATCH=qsub 
+    WPDIR=$WORKDIR/WRUN_${CONFIG}/${CONFIG}-${CASE}/CTL/CDF   					                # Working Pdir for templates scripts
+    DMONTOOLS=$HOME/DEV/DMONTOOLS                             					                # DMONTOOLS location
+    OBS_DIR=/scale/project/drakkarcom/DATA-REFERENCE/FOR-MONITORING/    			                # observations directory 
+    BATCH=sbatch 
 
     ;;
 
