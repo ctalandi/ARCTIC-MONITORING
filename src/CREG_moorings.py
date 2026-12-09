@@ -167,7 +167,7 @@ if lgTS_ye-lgTS_ys+1 > 1 :
     moor_n=1
     for zmybox in All_box :
         zbox=DEF_MOOR_BOX(CONFIG,zmybox)
-        hsct_lev,Red_My_varinit=DEF_REDVAR(CONFIG,CASE,ds_TSdata,ds_TSinit,zbox,All_var,s_year,e_year,tmask,e1t,e2t,e3t,teos10)
+        hsct_lev,Red_My_varinit=DEF_REDVAR(CONFIG,CASE,ds_TSdata,ds_TSinit,zbox,All_var,s_year,e_year,tmask,e1t,e2t,e3t)
         fram=num_fram+moor_n
         DEF_ZTIME(CONFIG,CASE,lgTS_ys,lgTS_ye,zbox,z1D,z2dt,hsct_lev,zfram=fram,zoutNC=NCDF_OUT) 
         cumul_box=cumul_box+'-'+zbox['box']
@@ -207,8 +207,8 @@ if do_Kprofile :
     for zmybox in All_box :
         zbox=DEF_MOOR_BOX(CONFIG,zmybox)
         fram=num_fram+moor_n
-        hsct_lev,Red_My_varinit=DEF_REDVAR(CONFIG,CASE,ds_TSdata,ds_TSinit,zbox,All_var,s_year,e_year,tmask,e1t,e2t,e3t,teos10)
-        DEF_ZPROFILE(CONFIG,CASE,str(s_year),hsct_lev,Red_My_varinit,zbox,All_var,zplt,zfram=fram,zs_year=s_year) 
+        hsct_lev,Red_My_varinit=DEF_REDVAR(CONFIG,CASE,ds_TSdata,ds_TSinit,zbox,All_var,s_year,e_year,tmask,e1t,e2t,e3t)
+        DEF_ZPROFILE(CONFIG,CASE,str(s_year),hsct_lev,Red_My_varinit,zbox,All_var,zplt,teos10,zfram=fram,zs_year=s_year)
         cumul_box=cumul_box+'-'+zbox['box']
         moor_n+=2
 

@@ -341,7 +341,7 @@ def DEF_MOOR_BOX( CONFIG, box2sel ) :
 	return sbox
 
 ################################################################################################################################
-def DEF_ZPROFILE( zCONFIG, zCASE, zclimyear, zhsct_lev, Red_My_varinit, box, zAll_var, zplt, zfram=None, zs_year=None ) :
+def DEF_ZPROFILE( zCONFIG, zCASE, zclimyear, zhsct_lev, Red_My_varinit, box, zAll_var, zplt, teos10, zfram=None, zs_year=None ) :
 ################################################################################################################################
 	"""
 	Function to plot temperature/salinity vertical profile at a given box/mooring
@@ -355,6 +355,7 @@ def DEF_ZPROFILE( zCONFIG, zCASE, zclimyear, zhsct_lev, Red_My_varinit, box, zAl
 	    box            : the box/mooring name 
 	    zAll_var       : variables to plot 
 	    zplt           : depth variable
+		teos10         : to convert Tpot/PS to CT/SA units 
 	    zfram          : (optional) frame where to plot 
 	    zs_year        : (optional) year concerned 
 	
@@ -472,17 +473,26 @@ def DEF_ZPROFILE( zCONFIG, zCASE, zclimyear, zhsct_lev, Red_My_varinit, box, zAl
 			    B_mooringSy = npy.zeros(mean_z.shape)*npy.nan
 			    lab_obs = 'BGEP no file'
 			
-			# Convert Obs. data from Tpt/PSU to CT/SA units 
-			# Compute the pressure at each depth
-			pressure = gsw.p_from_z( -ds_mooring.depth.values, 77. )
-			
-			B_mooringSAy = gsw.SA_from_SP( B_mooringSy, pressure, -145., 77. )
-			B_mooringCTy = gsw.CT_from_pt( B_mooringSAy, B_mooringTy )
-			
-			if nvar == 0 :
-				if box['box'] == 'ARC-B' : plt.plot(B_mooringCTy, -ds_mooring.depth.values, 'g', linewidth=0.7, label=lab_obs)
-			else:
-				if box['box'] == 'ARC-B' : plt.plot(B_mooringSAy, -ds_mooring.depth.values, 'g', linewidth=0.7, label=lab_obs)
+			if teos10 :
+				# Convert Obs. data from Tpt/PSU to CT/SA units 
+				# Compute the pressure at each depth
+				pressure = gsw.p_from_z( -ds_mooring.depth.values, 77. )
+
+				B_mooringSAy = gsw.SA_from_SP( B_mooringSy, pressure, -145., 77. )
+				B_mooringCTy = gsw.CT_from_pt( B_mooringSAy, B_mooringTy )
+
+				if nvar == 0 :
+					if box['box'] == 'ARC-B' : plt.plot(B_mooringCTy, -ds_mooring.depth.values, 'g', linewidth=0.7, label=lab_obs)
+				else :
+					if box['box'] == 'ARC-B' : plt.plot(B_mooringSAy, -ds_mooring.depth.values, 'g', linewidth=0.7, label=lab_obs)
+
+			else :
+
+				if nvar == 0 :
+					if box['box'] == 'ARC-B' : plt.plot(B_mooringTy, -ds_mooring.depth.values, 'g', linewidth=0.7, label=lab_obs)
+				else :
+					if box['box'] == 'ARC-B' : plt.plot(B_mooringSy, -ds_mooring.depth.values, 'g', linewidth=0.7, label=lab_obs)
+
 		plt.grid(True,linestyle='--',color='grey',alpha=0.7)
 	
 		if var['name'] == "vosaline" :
@@ -651,7 +661,7 @@ def DEF_ZTIME( zCONFIG, zCASE, lgTS_ys, lgTS_ye, box, z, z2dt, hsct_lev, zfram=N
 
 
 ################################################################################################################################
-def DEF_REDVAR( CONFIG, CASE, My_var, My_varinit, box, zAll_var, s_year, e_year, tmask, e1t, e2t, e3t, teos10 ) :
+def DEF_REDVAR( CONFIG, CASE, My_var, My_varinit, box, zAll_var, s_year, e_year, tmask, e1t, e2t, e3t ) :
 ################################################################################################################################
 	"""
 	Function to compute temperature/salinity time mean vertical profile at a given box/mooring
@@ -669,7 +679,6 @@ def DEF_REDVAR( CONFIG, CASE, My_var, My_varinit, box, zAll_var, s_year, e_year,
 	    e1t   :  zonal scale factor 
 	    e2t   :  meridional scale factor 
 	    e3t   :  vertical scale factor 
-	    teos   :  to convert CT/SA to Tpot/PS units 
 	
 	Output:
 	    hsct_lev       : model temperature/salinity mean profile at the box/mooring location
@@ -695,16 +704,9 @@ def DEF_REDVAR( CONFIG, CASE, My_var, My_varinit, box, zAll_var, s_year, e_year,
 	print('			Reduce Array size step')
 	print()
 
-	if teos10 : 
-		# Convert CT/SA to Tpt/SP for comparison with data obs.
-		moorSel = My_var.isel(y=slice(box['jmin'],box['jmax']+1),x=slice(box['imin'],box['imax']+1)).squeeze()
-		moorSel_init = My_varinit.isel(y=slice(box['jmin'],box['jmax']+1),x=slice(box['imin'],box['imax']+1)).squeeze()
-		Red_My_var = CONV_SACT_2_SPTpt( moorSel )
-		My_varinitbox = CONV_SACT_2_SPTpt( moorSel_init, fldt='init' )
-	else :
-		# Keep data at a given mooring 
-		Red_My_var = My_var.isel(y=slice(box['jmin'],box['jmax']+1),x=slice(box['imin'],box['imax']+1)).squeeze()
-		My_varinitbox = My_varinit.isel(y=slice(box['jmin'],box['jmax']+1),x=slice(box['imin'],box['imax']+1)).squeeze()
+	# Keep data at a given mooring 
+	Red_My_var = My_var.isel(y=slice(box['jmin'],box['jmax']+1),x=slice(box['imin'],box['imax']+1)).squeeze()
+	My_varinitbox = My_varinit.isel(y=slice(box['jmin'],box['jmax']+1),x=slice(box['imin'],box['imax']+1)).squeeze()
 	
 	hsct_lev = xr.DataArray( dims = ['nvar','time_counter','z'], coords = dict( nvar = npy.arange(nbvar), time_counter = My_var.time_counter, z = My_var.z ) ) 
 	Red_My_varinit = xr.DataArray( dims = ['nvar','z'], coords = dict( nvar = npy.arange(nbvar), z = My_var.z ) ) 
