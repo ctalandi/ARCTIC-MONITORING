@@ -158,7 +158,7 @@ def BFG_MAPSF( zlon, zlat, zvar_ssh, zbathy, zarea, zCONF, zCASE, zs_year, zlgTS
 
 	#------------------------------------------------------------------------------------------------------------------------
 
-        #----------- MODEL YEARLY CLOSED CONTOURS AS THE BFG CENTER 
+    #----------- MODEL YEARLY CLOSED CONTOURS AS THE BFG CENTER 
 	#------------------------------------------------------------------------------------------------------------------------
 	plt.clf()
 	fig, axes = plt.subplots( 2, 2, figsize=(11.7,8.3),  subplot_kw={'projection': ccrs.NorthPolarStereo(central_longitude=-150, true_scale_latitude=60)} )
@@ -182,7 +182,7 @@ def BFG_MAPSF( zlon, zlat, zvar_ssh, zbathy, zarea, zCONF, zCASE, zs_year, zlgTS
 	ax1.scatter(clon[0],clat[0], s=15, marker='o', color='k', transform=ccrs.PlateCarree())
 	ax1.set_title( zCASE+' BFG SSH contours \n yearly mean SSH '+str(zs_year), fontsize=6 )
 
-        #----------- MODEL MONTHLY CLOSED CONTOURS AS THE BFG CENTER 
+    #----------- MODEL MONTHLY CLOSED CONTOURS AS THE BFG CENTER 
 	#------------------------------------------------------------------------------------------------------------------------
 	cmap = plt.get_cmap('Spectral_r')
 	colors = [cmap(i) for i in npy.linspace(0, 1, 12)]
@@ -208,6 +208,8 @@ def BFG_MAPSF( zlon, zlat, zvar_ssh, zbathy, zarea, zCONF, zCASE, zs_year, zlgTS
 	ax3.set_title( ' monthly mean SSH '+str(zs_year), fontsize=6 )
 	plt.tight_layout()
  
+	# Before 2003, no obs. available
+	if zs_year >= 2003 :
 
         #----------- OBS YEARLY CLOSED CONTOURS AS THE BFG CENTER 
 	#------------------------------------------------------------------------------------------------------------------------
@@ -365,6 +367,8 @@ def BFG_MAPSF( zlon, zlat, zvar_ssh, zbathy, zarea, zCONF, zCASE, zs_year, zlgTS
 		locfile = zCONF+'-'+zCASE+'_BFGfromSSH_inc'+incstr+'_y????.nc'
 		ds_rssh = xr.open_mfdataset(locpath+locfile, engine='netcdf4', concat_dim=['time'], combine='nested', parallel=True)
 		mod_time_axis = ds_rssh.time.dt.year.values + (ds_rssh.time.dt.month.values - 1 + 0.5) / 12
+		# Then remove the mean max SSH over the period 
+		ds_rssh['BGmax'] = ds_rssh['BGmax'] - ds_rssh['BGmax'].mean('time')
 	
 		# Make plots 
 		#######################################################################################################

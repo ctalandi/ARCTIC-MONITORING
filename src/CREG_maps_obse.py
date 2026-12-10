@@ -565,6 +565,7 @@ def BFGDOT_OBS( t_year=1959 ) :
 
 	else :
 		out_CNT_OBS = npy.nan
+		out_CNT_OBS.coords['time'] =(('time'), npy.nan )
 		lon2D = npy.nan
 		lat2D = npy.nan
 		out_Hmax_lat = npy.nan
@@ -603,6 +604,8 @@ def BFGTISE_OBS( ) :
 		ds_envisat = xr.open_dataset( locpath+locfile )
 		timevalue = pd.date_range(start='2003-01',end='2014-12',freq='MS')+ pd.DateOffset(days=14)
 
+		# Remove the mean max SSH over 2003-2014
+		ds_envisat['maxheight'] = ds_envisat['maxheight'] - ds_envisat['maxheight'].mean('time')
 	# Focus on the CRYOSAT-2 observation period 
 	############################################
 	locpath='./DATA/'
@@ -617,4 +620,6 @@ def BFGTISE_OBS( ) :
 	obs_time_axis = timevalue.year + (timevalue.month - 1 + 0.5) / 12
 	ds_cryo['time'] = (('time'), obs_time_axis)
 
+	# Remove the mean max SSH over 2015-2024
+	ds_cryo['BGmax'] = ds_cryo['BGmax'] - ds_cryo['BGmax'].mean('time')
 	return ds_envisat, ds_cryo
