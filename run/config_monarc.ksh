@@ -13,10 +13,10 @@ CONFIG=<CONFIG>               # The configuration name
 CASE=<CASE>                   # The reference experiment
 CASE2=                        # The experiment to compare with the reference CASE one
 REF_YEAR=                     # The starting year of the experiment for time-series
-XIOS=1m   	              # [1m/5d] depending the output frequency directory
+XIOS=1m   	                  # [1m/5d] depending the output frequency directory
 GETFILE=1                     # [0/1] to set if input files required both obs. and model 
 OUTNCDF=1                     # [0/1] to output diagnostics into NetCDF 
-TEOS10=True                   # Set the temperature/salinity origin EOS80 or TEOS10 (True)
+TEOS10=True                   # Model temperature/salinity eos either EOS80 (False) or TEOS10 (True)
 
 # Specify input files name (should be stored in the GRID_DIR directory to set below)
 INIT_FILE=                    # Initial file with both temp/sal initial state store in GRID_DIR directory
@@ -117,9 +117,9 @@ case $MACHINE in
     GRID_DIR=/scale/project/drakkarcom/SIMULATION-OUTPUTS/FREDY/CONFIGS/${CONFIG}/GRID/                         # grid directory
     INI_DIR=/scale/project/drakkarcom/SIMULATION-OUTPUTS/FREDY/CONFIGS/${CONFIG}/${CONFIG}-I/                   # init state directory
     DATA_DIR2=/scale/project/drakkarcom/SIMULATION-OUTPUTS/FREDY/CONFIGS/${CONFIG}/${CONFIG}-${CASE2}-MEAN/     # input directory (2nd experiment)
-    WPDIR=$WORKDIR/WRUN_${CONFIG}/${CONFIG}-${CASE}/CTL/CDF   					                # Working Pdir for templates scripts
-    DMONTOOLS=$HOME/DEV/DMONTOOLS                             					                # DMONTOOLS location
-    OBS_DIR=/scale/project/drakkarcom/DATA-REFERENCE/FOR-MONITORING/    			                # observations directory 
+    WPDIR=$WORKDIR/WRUN_${CONFIG}/${CONFIG}-${CASE}/CTL/CDF   					                                # Working Pdir for templates scripts
+    DMONTOOLS=$HOME/DEV/DMONTOOLS                             					                                # DMONTOOLS location
+    OBS_DIR=/scale/project/drakkarcom/DATA-REFERENCE/FOR-MONITORING/    			                            # observations directory 
     BATCH=sbatch 
 
     ;;
@@ -130,7 +130,8 @@ case $MACHINE in
     REMOTE_USER=`whoami`
     DATA_DIR=$WORKDIR/${CONFIG}/${CONFIG}-${CASE}-MEAN/      # input directory (main experiment)
     DATA_DIR2=$WORKDIR/${CONFIG}/${CONFIG}-${CASE2}-MEAN/    # input directory (2nd experiment)
-    GRID_DIR=$SCRATCHDIR/${CONFIG}/${CONFIG}-I/              # grid directory
+    GRID_DIR=$SCRATCHDIR/${CONFIG}/GRID/                     # grid directory
+    INI_DIR=$SCRATCHDIR/${CONFIG}/${CONFIG}-I/               # init state directory
     WPDIR=$WORKDIR/WRUN_${CONFIG}/${CONFIG}-${CASE}/CTL/CDF  # Working Pdir for templates scripts
     DMONTOOLS=$SCRATCHDIR/DEV/DMONTOOLS_2.1                  # DMONTOOLS location
     OBS_DIR=$SHAREDSCRATCHDIR/DATA_OBS/                      # observations directory 
