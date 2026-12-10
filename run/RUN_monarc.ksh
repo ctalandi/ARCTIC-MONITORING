@@ -130,8 +130,6 @@ if [ ${DOMAPS} -eq 1 ]  ; then
 	
               tmp_jobid=$( ${BATCH} ${WPDIR}/MONARC/MAPS/tmp_job_${CASE}_maps_y${C_YEAR}${C_YEAR} )
 
-              if [ ${MACHINE} == 'occigen' ]   ;  then jobid=$( echo $tmp_jobid | awk '{print $4}'  ) ; else jobid=$tmp_jobid   ; fi
-
 	      if [ $iyear -eq 1 ] ;  then jobids="${jobid}" ; else  jobids="${jobids}:${jobid}" ; fi
 	      let iyear=$iyear+1
 	
@@ -259,7 +257,6 @@ if [ ${DOMOORINGS} -eq 1 ]  ; then
 	        chmod 750 ${WPDIR}/MONARC/MOORINGS/${CASE}_MOOR_y${C_YEAR}${C_YEAR}.py
 	
 	        if [ ${C_YEAR} -eq ${END_YEAR}  ] && [ $(( $END_YEAR-$STA_YEAR )) -gt 0 ] ; then 
-		     if [ ${MACHINE} == 'occigen' ]  ; then  DEPEND="#SBATCH --dependency=afterany:${jobids}" ; fi
 		     if [ ${MACHINE} == 'datarmor' ] ; then  DEPEND="#SBATCH --depend=afterok:${jobids}"       ; fi
 		fi
 
@@ -290,7 +287,6 @@ if [ ${DOMOORINGS} -eq 1 ]  ; then
 	
                 tmp_jobid=$( ${BATCH} ${WPDIR}/MONARC/MOORINGS/job_${CASE}_MOOR_y${C_YEAR}${C_YEAR}.tmp )
 
-                if [ ${MACHINE} == 'occigen' ]   ;  then jobid=$( echo $tmp_jobid | awk '{print $4}'  ) ; else jobid=$tmp_jobid   ; fi
                 if [ ${MACHINE} == 'datarmor' ]   ;  then jobid=$( echo $tmp_jobid | awk '{print $4}'  ) ; else jobid=$tmp_jobid   ; fi
 	        
 	        if [ $iyear -eq 1 ] ;  then jobids="${jobid}" ; else  jobids="${jobids}:${jobid}" ; fi
@@ -341,7 +337,6 @@ if [ ${DOSECTIONS} -eq 1 ]  ; then
 	
 	      # Build the job which will be launched (one per grid)
               if [ ${C_YEAR} -eq ${END_YEAR}  ] && [ $(( $END_YEAR-$STA_YEAR )) -gt 0 ] ; then 
-                   if [ ${MACHINE} == 'occigen' ]  ; then  DEPEND="#SBATCH --dependency=afterany:${jobids}" ; fi
                    if [ ${MACHINE} == 'datarmor' ] ; then  DEPEND="#SBATCH --depend=afterok:${jobids}"        ; fi
               fi
               
@@ -371,8 +366,6 @@ if [ ${DOSECTIONS} -eq 1 ]  ; then
                cat ${WPDIR}/MONARC/SECTIONS/tmp_head_sections ${WPDIR}/MONARC/SECTIONS/tmp_job_sections > ${WPDIR}/MONARC/SECTIONS/tmp_job_${CASE}_sections_y${C_YEAR}${C_YEAR}
 	
               tmp_jobid=$( ${BATCH} ${WPDIR}/MONARC/SECTIONS/tmp_job_${CASE}_sections_y${C_YEAR}${C_YEAR} )
-
-              if [ ${MACHINE} == 'occigen' ]   ;  then jobid=$( echo $tmp_jobid | awk '{print $4}'  ) ; else jobid=$tmp_jobid   ; fi
 
 	      if [ $iyear -eq 1 ] ;  then jobids="${jobid}" ; else  jobids="${jobids}:${jobid}" ; fi
 	      let iyear=$iyear+1
@@ -419,7 +412,6 @@ if [ ${DOINTQUANT} -eq 1 ]  ; then
 	
 	      # Build the job which will be launched (one per grid)
               if [ ${C_YEAR} -eq ${END_YEAR}  ] && [ $(( $END_YEAR-$STA_YEAR )) -gt 0 ] ; then 
-                   if [ ${MACHINE} == 'occigen' ]  ; then  DEPEND="#SBATCH --dependency=afterany:${jobids}" ; fi
                    if [ ${MACHINE} == 'datarmor' ] ; then  DEPEND="#SBATCH --depend=afterok:${jobids}"        ; fi
               fi
 
@@ -450,7 +442,6 @@ if [ ${DOINTQUANT} -eq 1 ]  ; then
 	
               tmp_jobid=$( ${BATCH} ${WPDIR}/MONARC/INTQUANT/tmp_job_${CASE}_intquant_y${C_YEAR}${C_YEAR} )
 
-              if [ ${MACHINE} == 'occigen' ]   ;  then jobid=$( echo $tmp_jobid | awk '{print $4}'  ) ; else jobid=$tmp_jobid   ; fi
               if [ ${MACHINE} == 'datarmor' ]   ;  then jobid=$( echo $tmp_jobid | awk '{print $4}'  ) ; else jobid=$tmp_jobid   ; fi
 
 	      if [ $iyear -eq 1 ] ;  then jobids="${jobid}" ; else  jobids="${jobids}:${jobid}" ; fi

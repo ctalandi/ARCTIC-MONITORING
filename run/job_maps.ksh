@@ -124,16 +124,6 @@ fi
 
 pwd 
 
-if [ $MACHINE == 'occigen' ] ;   then
-   module purge
-   module list
-
-   export GEOS_DIR=/opt/software/occigen/libraries/geos/3.6.2
-   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$GEOS_DIR/lib
-   module load intel/17.1
-   module load python/2.7.12
-fi
-
 if [ ${PLT_MAP} -eq 1 ]  ;  then
    ./CREG_maps_geog.py 
    mv MONARC_ARC-GEOLOC.png ${INITDIR}/.

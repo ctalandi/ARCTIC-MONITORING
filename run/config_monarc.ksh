@@ -124,7 +124,7 @@ case $MACHINE in
 
     ;;
 
-    ( occigen )
+    ( rome )
 
     USER=`whoami`
     REMOTE_USER=`whoami`
@@ -139,6 +139,6 @@ case $MACHINE in
     ;;
 
     *)
-    echo available machine is occigen  ; exit 1 ;;
+    echo available machine is rome or datarmor  ; exit 1 ;;
 
 esac
