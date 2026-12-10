@@ -13,6 +13,6 @@ export MODULEPATH="$MODULEPATH:/home/ctalandi/modules:.:"
 
 source /usr/share/Modules/init/bash
 
-#source /appli/anaconda/versions/miniforge3-24.11.3-0/etc/profile.d/conda.sh
+module load conda
 which conda 
-conda activate My-JupDask-2025-10
+conda activate My-JupDask-2026-10

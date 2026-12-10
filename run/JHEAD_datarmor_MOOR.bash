@@ -12,8 +12,7 @@ cd $SLURM_SUBMIT_DIR
 export MODULEPATH="$MODULEPATH:/home/ctalandi/modules:.:"
 
 source /usr/share/Modules/init/bash
-module load conda
 
-#source /appli/anaconda/versions/miniforge3-24.11.3-0/etc/profile.d/conda.sh
+module load conda
 which conda 
 conda activate My-JupDask-2026-10
